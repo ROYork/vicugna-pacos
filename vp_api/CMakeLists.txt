@@ -50,6 +50,9 @@ target_sources(vp_api INTERFACE
     include/vp/TradeConfirmationEmail.h
     include/vp/TradeEvent.h
     include/vp/alpaca_bars.h
+    include/vp/alpaca_market_data.h
+    include/vp/json_opts.h
+    include/vp/Sort.h
     include/vp/alpaca_common_enums.h
     include/vp/alpaca_constants.h
 )

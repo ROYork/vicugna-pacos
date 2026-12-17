@@ -29,7 +29,16 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/stephenberry/glaze.git
   GIT_TAG        v9.1.0
 )
+# Glaze's HTTP/WebSocket clients need TLS (OpenSSL) and ASIO.
+set(glaze_ENABLE_SSL ON CACHE BOOL "Enable SSL/TLS support in glaze networking" FORCE)
 FetchContent_MakeAvailable(glaze)
+include(${glaze_SOURCE_DIR}/cmake/glaze-asio.cmake)
+# Use standalone Asio only. If glaze picks a system Boost it adds /opt/homebrew/include
+# (or similar) to the include path, which can shadow the IXWebSocket headers we fetch
+# with an older system-installed IXWebSocket and cause ABI mismatches.
+set(CMAKE_DISABLE_FIND_PACKAGE_Boost ON)
+glaze_setup_asio()
+unset(CMAKE_DISABLE_FIND_PACKAGE_Boost)
 
 # --- GoogleTest ---
 find_package(GTest QUIET)
@@ -47,7 +56,7 @@ endif()
 FetchContent_Declare(
   ixwebsocket
   GIT_REPOSITORY https://github.com/machinezone/IXWebSocket.git
-  GIT_TAG        v11.4.5
+  GIT_TAG        v13.0.0
   SYSTEM
 )
 set(USE_TLS ON CACHE BOOL "Enable TLS support" FORCE)
@@ -68,4 +77,5 @@ enable_testing()
 
 add_subdirectory(vp_api)
 add_subdirectory(vp_trading)
+add_subdirectory(vp_marketdata)
 add_subdirectory(vp_examples)

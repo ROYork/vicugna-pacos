@@ -8,6 +8,10 @@
 #include <glaze/glaze.hpp>
 #include <iostream>
 #include <compare> // Required for std::strong_ordering
+#include <cstdint>
+#include <stdexcept>
+#include <vector>
+#include "vp/json_opts.h"
 
 namespace vp {
 
@@ -39,8 +43,8 @@ struct bar_t
   double      h=0.0;        ///< High
   double      l=0.0;        ///< Low
   double      c=0.0;        ///< Closeing Price
-  uint32_t    v=0;          ///< Volume
-  uint32_t    n=0;          ///< Trade Count
+  double      v=0.0;        ///< Volume (fractional for crypto, can exceed 32 bits for stocks)
+  uint64_t    n=0;          ///< Trade Count
   std::optional<double> vw; ///< Volume-weighted average price
 
   constexpr double      open()const                {return o;}
@@ -51,10 +55,10 @@ struct bar_t
   constexpr double&     low()                      {return l;}
   constexpr double      close()const               {return c;}
   constexpr double&     close()                    {return c;}
-  constexpr uint32_t    volume()const              {return v;}
-  constexpr uint32_t&   volume()                   {return v;}
-  constexpr uint32_t    trade_count()const         {return n;}
-  constexpr uint32_t&   trade_count()              {return n;}
+  constexpr double      volume()const              {return v;}
+  constexpr double&     volume()                   {return v;}
+  constexpr uint64_t    trade_count()const         {return n;}
+  constexpr uint64_t&   trade_count()              {return n;}
   constexpr std::optional<double>  vwap()const     {return vw;}
   constexpr std::optional<double>& vwap()          {return vw;}
 
@@ -62,7 +66,8 @@ struct bar_t
   static bar_t from_json(const std::string &jsonStr);
 
   // Three-way comparison operator
-  std::strong_ordering operator<=>(const bar_t& other) const = default;
+  std::partial_ordering operator<=>(const bar_t& other) const = default;
+  bool operator==(const bar_t& other) const = default;
 
 };
 
@@ -91,7 +96,7 @@ inline std::string bar_t::to_json() const
 inline bar_t bar_t::from_json(const std::string &jsonStr)
 {
   bar_t obj;
-  auto ec = glz::read_json(obj, jsonStr);
+  auto ec = glz::read<vp::json_read_opts>(obj, jsonStr);
   if (ec)
   {
     throw std::runtime_error("Failed to parse bar_t JSON: " +
@@ -165,7 +170,7 @@ inline std::string BarResp::to_json()
 inline BarResp BarResp::from_json(std::string json_string)
 {
   BarResp obj;
-  auto ec = glz::read_json(obj, json_string);
+  auto ec = glz::read<vp::json_read_opts>(obj, json_string);
   if (ec)
   {
     throw std::runtime_error("Failed to parse BarResp JSON: " +

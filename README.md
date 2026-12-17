@@ -17,3 +17,11 @@ is located at `build/_deps/alpaca_py-src` for reference.
 
 ### Data
 
+| Python Object            | Python Ref                          | C++ Imp                | Status                                   |
+| ------------------------ | ----------------------------------- | ---------------------- | ---------------------------------------- |
+| StockHistoricalDataClient| alpaca/data/historical/stock.py     | MarketDataClient.h     | bars (paged), latest bars/trades/quotes, snapshots |
+| CryptoHistoricalDataClient| alpaca/data/historical/crypto.py   | MarketDataClient.h     | bars (paged), latest bars                |
+| StockDataStream          | alpaca/data/live/stock.py           | MarketDataStream.h     | trades/quotes/bars, auto-reconnect       |
+
+Networking for the data libraries uses Glaze's HTTP/WebSocket clients (ASIO + OpenSSL).
+
