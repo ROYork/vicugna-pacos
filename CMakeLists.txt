@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.26)
+cmake_minimum_required(VERSION 3.31)
 
 project(VicugnaPacosPrj LANGUAGES CXX)
 
@@ -21,10 +21,13 @@ if(NOT date_FOUND)
 endif()
 
 # --- glaze (always fetch specific version) ---
+# glaze only generates install rules when it is the top-level project; vp_api's
+# export set depends on them, so force them on.
+set(glaze_INSTALL ON CACHE BOOL "Generate installation rules for glaze" FORCE)
 FetchContent_Declare(
   glaze
   GIT_REPOSITORY https://github.com/stephenberry/glaze.git
-  GIT_TAG        v5.5.5
+  GIT_TAG        v9.1.0
 )
 FetchContent_MakeAvailable(glaze)
 
