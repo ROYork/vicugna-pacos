@@ -37,8 +37,8 @@ struct glz::meta<vp::PositionSide>
 {
   using enum vp::PositionSide;
   static constexpr auto value = glz::enumerate(
-    short_,
-    long_
+    "short", short_,
+    "long", long_
     );
 };
 

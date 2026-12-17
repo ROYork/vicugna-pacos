@@ -55,24 +55,24 @@ struct glz::meta<vp::OrderStatus>
 {
   using enum vp::OrderStatus;
   static constexpr auto value = glz::enumerate(
-    new_,
-    partially_filled,
-    filled,
-    done_for_day,
-    canceled,
-    expired,
-    replaced,
-    pending_cancel,
-    pending_replace,
-    pending_review,
-    accepted,
-    pending_new,
-    accepted_for_bidding,
-    stopped,
-    rejected,
-    suspended,
-    calculated,
-    held
+    "new", new_,
+    "partially_filled", partially_filled,
+    "filled", filled,
+    "done_for_day", done_for_day,
+    "canceled", canceled,
+    "expired", expired,
+    "replaced", replaced,
+    "pending_cancel", pending_cancel,
+    "pending_replace", pending_replace,
+    "pending_review", pending_review,
+    "accepted", accepted,
+    "pending_new", pending_new,
+    "accepted_for_bidding", accepted_for_bidding,
+    "stopped", stopped,
+    "rejected", rejected,
+    "suspended", suspended,
+    "calculated", calculated,
+    "held", held
     );
 };
 

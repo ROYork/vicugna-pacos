@@ -2,6 +2,7 @@
 #include <glaze/glaze.hpp>
 #include <string>
 #include <optional>
+#include <vector>
 #include <compare>
 #include "vp/OrderType.h"
 #include "vp/OrderSide.h"
@@ -9,6 +10,7 @@
 #include "vp/OrderStatus.h"
 #include "vp/OrderClass.h"
 #include "vp/AssetClass.h"
+#include "vp/PositionIntent.h"
 
 namespace vp {
 
@@ -35,7 +37,7 @@ struct Order
   std::string asset_id = "";                        ///< Asset ID
   std::string symbol = "";                          ///< Symbol
   std::string qty = "0";                            ///< Quantity (as string to handle fractional shares)
-  std::optional<std::string> notional;              ///< Dollar amount (for fractional/notional orders)
+  std::optional<double> notional;                   ///< Dollar amount (for fractional/notional orders)
   std::string filled_qty = "0";                     ///< Filled quantity
   std::optional<double> filled_avg_price;           ///< Average fill price
   OrderClass order_class = OrderClass::simple;      ///< Order class (simple, bracket, oco, oto)
@@ -46,11 +48,15 @@ struct Order
   std::optional<double> stop_price;                 ///< Stop price (for stop orders)
   OrderStatus status = OrderStatus::new_;           ///< Order status
   bool extended_hours = false;                      ///< If true, eligible for execution outside regular trading hours
-  // Legs for multi-leg orders (bracket, oco, oto)
-  // std::optional<std::vector<Order>> legs;        // Could add this for complex orders
+  std::optional<std::string> expires_at;            ///< Timestamp when order expires
+  std::optional<double> trail_percent;              ///< Trailing stop percent
+  std::optional<double> trail_price;                ///< Trailing stop price offset
+  std::optional<double> hwm;                        ///< High-water mark for trailing stops
+  std::optional<PositionIntent> position_intent;    ///< Position intent (options)
+  std::optional<double> ratio_qty;                  ///< Ratio quantity (multi-leg orders)
+  std::optional<std::vector<Order>> legs;           ///< Legs of multi-leg orders (bracket, oco, oto)
 
-  // Three-way comparison operator for consistency
-  std::strong_ordering operator<=>(const Order& other) const = default;
+  bool operator==(const Order& other) const = default;
 };
 
 } // namespace vp
@@ -76,16 +82,23 @@ struct glz::meta<vp::Order>
     "asset_id", &T::asset_id,
     "symbol", &T::symbol,
     "qty", &T::qty,
-    "notional", &T::notional,
+    "notional", glz::quoted_num<&T::notional>,
     "filled_qty", &T::filled_qty,
-    "filled_avg_price", &T::filled_avg_price,
+    "filled_avg_price", glz::quoted_num<&T::filled_avg_price>,
     "order_class", &T::order_class,
-    "order_type", &T::order_type,
+    "type", &T::order_type,
     "side", &T::side,
     "time_in_force", &T::time_in_force,
-    "limit_price", &T::limit_price,
-    "stop_price", &T::stop_price,
+    "limit_price", glz::quoted_num<&T::limit_price>,
+    "stop_price", glz::quoted_num<&T::stop_price>,
     "status", &T::status,
-    "extended_hours", &T::extended_hours
+    "extended_hours", &T::extended_hours,
+    "expires_at", &T::expires_at,
+    "trail_percent", glz::quoted_num<&T::trail_percent>,
+    "trail_price", glz::quoted_num<&T::trail_price>,
+    "hwm", glz::quoted_num<&T::hwm>,
+    "position_intent", &T::position_intent,
+    "ratio_qty", glz::quoted_num<&T::ratio_qty>,
+    "legs", &T::legs
   );
 };

@@ -40,11 +40,11 @@ struct glz::meta<vp::TradeEvent>
 {
   using enum vp::TradeEvent;
   static constexpr auto value = glz::enumerate(
-    fill,
-    canceled,
-    pending_new,
-    new_,
-    partial_fill
+    "fill", fill,
+    "canceled", canceled,
+    "pending_new", pending_new,
+    "new", new_,
+    "partial_fill", partial_fill
     );
 };
 

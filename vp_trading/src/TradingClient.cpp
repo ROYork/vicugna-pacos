@@ -1,5 +1,6 @@
 #include "vp/TradingClient.h"
 #include "vp/alpaca_constants.h"
+#include "vp/json_opts.h"
 #include <stdexcept>
 #include <glaze/glaze.hpp>
 #include <sstream>
@@ -66,7 +67,7 @@ vp::Clock TradingClient::get_clock()
 
   if (response->statusCode == 200)
   {
-    auto error = glz::read_json(clock, response->body);
+    auto error = glz::read<vp::json_read_opts>(clock, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse clock response: " +
@@ -87,7 +88,7 @@ vp::Account TradingClient::get_account()
 
   if (response->statusCode == 200)
   {
-    auto error = glz::read_json(account, response->body);
+    auto error = glz::read<vp::json_read_opts>(account, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse account response: " +
@@ -108,7 +109,7 @@ std::vector<vp::Position> TradingClient::get_positions()
 
   if (response->statusCode == 200)
   {
-    auto error = glz::read_json(positions, response->body);
+    auto error = glz::read<vp::json_read_opts>(positions, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse positions response: " +
@@ -129,7 +130,7 @@ std::optional<vp::Position> TradingClient::get_position(const std::string& symbo
   if (response->statusCode == 200)
   {
     vp::Position position;
-    auto error = glz::read_json(position, response->body);
+    auto error = glz::read<vp::json_read_opts>(position, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse position response: " +
@@ -161,7 +162,7 @@ std::vector<vp::Order> TradingClient::get_orders(const std::string& status, int 
 
   if (response->statusCode == 200)
   {
-    auto error = glz::read_json(orders, response->body);
+    auto error = glz::read<vp::json_read_opts>(orders, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse orders response: " +
@@ -182,7 +183,7 @@ std::optional<vp::Order> TradingClient::get_order(const std::string& order_id)
   if (response->statusCode == 200)
   {
     vp::Order order;
-    auto error = glz::read_json(order, response->body);
+    auto error = glz::read<vp::json_read_opts>(order, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse order response: " +
@@ -241,7 +242,7 @@ vp::Order TradingClient::submit_order(
   if (response->statusCode == 200 || response->statusCode == 201)
   {
     vp::Order order;
-    auto error = glz::read_json(order, response->body);
+    auto error = glz::read<vp::json_read_opts>(order, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse order response: " +
@@ -272,7 +273,7 @@ std::vector<vp::Order> TradingClient::cancel_all_orders()
 
   if (response->statusCode == 200 || response->statusCode == 207)
   {
-    auto error = glz::read_json(canceled_orders, response->body);
+    auto error = glz::read<vp::json_read_opts>(canceled_orders, response->body);
     if (error)
     {
       throw std::runtime_error("Failed to parse cancel all orders response: " +

@@ -8,6 +8,7 @@ add_executable(ut_vp_api
     ut_AssetStatus.cpp
     ut_AccountStatus.cpp
     ut_Account.cpp
+    ut_AlpacaResponses.cpp
     ut_ContractType.cpp
     ut_CorporateActionType.cpp
     ut_CorporateActionSubType.cpp

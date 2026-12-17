@@ -1,6 +1,7 @@
 #pragma once
 #include <glaze/glaze.hpp>
 #include <string>
+#include <optional>
 #include <compare>
 #include "vp/AssetClass.h"
 #include "vp/PositionSide.h"
@@ -31,6 +32,7 @@ struct Position
   double lastday_price = 0.0;                    ///< Last day's asset price
   double change_today = 0.0;                     ///< Change percent from last day
   std::string qty_available = "0";               ///< Quantity available for trading
+  std::optional<bool> asset_marginable;          ///< Whether the asset is marginable
 
   // Three-way comparison operator for consistency
   std::strong_ordering operator<=>(const Position& other) const = default;
@@ -47,18 +49,19 @@ struct glz::meta<vp::Position>
     "symbol", &T::symbol,
     "exchange", &T::exchange,
     "asset_class", &T::asset_class,
-    "avg_entry_price", &T::avg_entry_price,
+    "avg_entry_price", glz::quoted_num<&T::avg_entry_price>,
     "qty", &T::qty,
     "side", &T::side,
-    "market_value", &T::market_value,
-    "cost_basis", &T::cost_basis,
-    "unrealized_pl", &T::unrealized_pl,
-    "unrealized_plpc", &T::unrealized_plpc,
-    "unrealized_intraday_pl", &T::unrealized_intraday_pl,
-    "unrealized_intraday_plpc", &T::unrealized_intraday_plpc,
-    "current_price", &T::current_price,
-    "lastday_price", &T::lastday_price,
-    "change_today", &T::change_today,
-    "qty_available", &T::qty_available
+    "market_value", glz::quoted_num<&T::market_value>,
+    "cost_basis", glz::quoted_num<&T::cost_basis>,
+    "unrealized_pl", glz::quoted_num<&T::unrealized_pl>,
+    "unrealized_plpc", glz::quoted_num<&T::unrealized_plpc>,
+    "unrealized_intraday_pl", glz::quoted_num<&T::unrealized_intraday_pl>,
+    "unrealized_intraday_plpc", glz::quoted_num<&T::unrealized_intraday_plpc>,
+    "current_price", glz::quoted_num<&T::current_price>,
+    "lastday_price", glz::quoted_num<&T::lastday_price>,
+    "change_today", glz::quoted_num<&T::change_today>,
+    "qty_available", &T::qty_available,
+    "asset_marginable", &T::asset_marginable
   );
 };

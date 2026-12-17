@@ -1,8 +1,11 @@
 #pragma once
 #include <glaze/glaze.hpp>
 #include <string>
+#include <optional>
+#include <stdexcept>
 #include <iostream>
 #include "AccountStatus.h"
+#include "vp/json_opts.h"
 
 namespace vp {
 
@@ -41,6 +44,12 @@ struct Account
   double sma = 0.0;                          ///< Special Memorandum Account (SMA) value
   int daytrade_count = 0;                    ///< Number of day trades in last 5 trading days
   std::string created_at = "";               ///< Timestamp of account creation
+  std::optional<AccountStatus> crypto_status;        ///< Crypto account status
+  std::optional<double> pending_transfer_out;        ///< Pending outbound transfer amount
+  std::optional<double> pending_transfer_in;         ///< Pending inbound transfer amount
+  std::optional<double> options_buying_power;        ///< Options buying power
+  std::optional<int>    options_approved_level;      ///< Approved options trading level
+  std::optional<int>    options_trading_level;       ///< Current options trading level
 
   std::string to_json() const;
   static Account from_json(const std::string &jsonStr);
@@ -61,30 +70,36 @@ struct glz::meta<vp::Account>
     "account_number", &T::account_number,
     "status", &T::status,
     "currency", &T::currency,
-    "buying_power", &T::buying_power,
-    "regt_buying_power", &T::regt_buying_power,
-    "daytrading_buying_power", &T::daytrading_buying_power,
-    "non_marginable_buying_power", &T::non_marginable_buying_power,
-    "cash", &T::cash,
-    "accrued_fees", &T::accrued_fees,
-    "portfolio_value", &T::portfolio_value,
+    "buying_power", glz::quoted_num<&T::buying_power>,
+    "regt_buying_power", glz::quoted_num<&T::regt_buying_power>,
+    "daytrading_buying_power", glz::quoted_num<&T::daytrading_buying_power>,
+    "non_marginable_buying_power", glz::quoted_num<&T::non_marginable_buying_power>,
+    "cash", glz::quoted_num<&T::cash>,
+    "accrued_fees", glz::quoted_num<&T::accrued_fees>,
+    "portfolio_value", glz::quoted_num<&T::portfolio_value>,
     "pattern_day_trader", &T::pattern_day_trader,
     "trading_blocked", &T::trading_blocked,
     "transfers_blocked", &T::transfers_blocked,
     "account_blocked", &T::account_blocked,
     "trade_suspended_by_user", &T::trade_suspended_by_user,
-    "multiplier", &T::multiplier,
+    "multiplier", glz::quoted_num<&T::multiplier>,
     "shorting_enabled", &T::shorting_enabled,
-    "equity", &T::equity,
-    "last_equity", &T::last_equity,
-    "long_market_value", &T::long_market_value,
-    "short_market_value", &T::short_market_value,
-    "initial_margin", &T::initial_margin,
-    "maintenance_margin", &T::maintenance_margin,
-    "last_maintenance_margin", &T::last_maintenance_margin,
-    "sma", &T::sma,
+    "equity", glz::quoted_num<&T::equity>,
+    "last_equity", glz::quoted_num<&T::last_equity>,
+    "long_market_value", glz::quoted_num<&T::long_market_value>,
+    "short_market_value", glz::quoted_num<&T::short_market_value>,
+    "initial_margin", glz::quoted_num<&T::initial_margin>,
+    "maintenance_margin", glz::quoted_num<&T::maintenance_margin>,
+    "last_maintenance_margin", glz::quoted_num<&T::last_maintenance_margin>,
+    "sma", glz::quoted_num<&T::sma>,
     "daytrade_count", &T::daytrade_count,
-    "created_at", &T::created_at
+    "created_at", &T::created_at,
+    "crypto_status", &T::crypto_status,
+    "pending_transfer_out", glz::quoted_num<&T::pending_transfer_out>,
+    "pending_transfer_in", glz::quoted_num<&T::pending_transfer_in>,
+    "options_buying_power", glz::quoted_num<&T::options_buying_power>,
+    "options_approved_level", &T::options_approved_level,
+    "options_trading_level", &T::options_trading_level
   );
 };
 
@@ -113,7 +128,7 @@ inline std::string vp::Account::to_json() const
 inline vp::Account vp::Account::from_json(const std::string &jsonStr)
 {
   vp::Account obj;
-  auto ec = glz::read_json(obj, jsonStr);
+  auto ec = glz::read<vp::json_read_opts>(obj, jsonStr);
   if (ec)
   {
     throw std::runtime_error("Failed to parse Account JSON: " +
