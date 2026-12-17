@@ -9,8 +9,9 @@ namespace vp {
  */
 enum class AssetStatus
 {
-  active,   ///< "active"
-  inactive  ///< "inactive"
+  active, ///< "active"
+  inactive, ///< "inactive"
+  all  ///< "all"
 };
 
 } // namespace vp
@@ -37,8 +38,9 @@ struct glz::meta<vp::AssetStatus>
 {
   using enum vp::AssetStatus;
   static constexpr auto value = glz::enumerate(
-    active,
-    inactive
+    "active", active,
+    "inactive", inactive,
+    "all", all
     );
 };
 

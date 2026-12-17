@@ -1,5 +1,6 @@
 #pragma once
 #include <glaze/glaze.hpp>
+#include "vp/flex_num.h"
 #include <string>
 #include <optional>
 #include <stdexcept>
@@ -50,6 +51,12 @@ struct Account
   std::optional<double> options_buying_power;        ///< Options buying power
   std::optional<int>    options_approved_level;      ///< Approved options trading level
   std::optional<int>    options_trading_level;       ///< Current options trading level
+  std::optional<int>    crypto_tier;                 ///< Crypto trading tier
+  std::optional<double> effective_buying_power;      ///< Buying power available for new orders
+  std::optional<double> position_market_value;       ///< Real-time market value of positions
+  std::optional<std::string> balance_asof;           ///< Date of the snapshot for last_* fields
+  std::optional<double> intraday_adjustments;        ///< Intraday non-trade adjustments (deposits, ...)
+  std::optional<double> pending_reg_taf_fees;        ///< Pending regulatory fees
 
   std::string to_json() const;
   static Account from_json(const std::string &jsonStr);
@@ -70,36 +77,42 @@ struct glz::meta<vp::Account>
     "account_number", &T::account_number,
     "status", &T::status,
     "currency", &T::currency,
-    "buying_power", glz::quoted_num<&T::buying_power>,
-    "regt_buying_power", glz::quoted_num<&T::regt_buying_power>,
-    "daytrading_buying_power", glz::quoted_num<&T::daytrading_buying_power>,
-    "non_marginable_buying_power", glz::quoted_num<&T::non_marginable_buying_power>,
-    "cash", glz::quoted_num<&T::cash>,
-    "accrued_fees", glz::quoted_num<&T::accrued_fees>,
-    "portfolio_value", glz::quoted_num<&T::portfolio_value>,
+    "buying_power", vp::flex<&T::buying_power>,
+    "regt_buying_power", vp::flex<&T::regt_buying_power>,
+    "daytrading_buying_power", vp::flex<&T::daytrading_buying_power>,
+    "non_marginable_buying_power", vp::flex<&T::non_marginable_buying_power>,
+    "cash", vp::flex<&T::cash>,
+    "accrued_fees", vp::flex<&T::accrued_fees>,
+    "portfolio_value", vp::flex<&T::portfolio_value>,
     "pattern_day_trader", &T::pattern_day_trader,
     "trading_blocked", &T::trading_blocked,
     "transfers_blocked", &T::transfers_blocked,
     "account_blocked", &T::account_blocked,
     "trade_suspended_by_user", &T::trade_suspended_by_user,
-    "multiplier", glz::quoted_num<&T::multiplier>,
+    "multiplier", vp::flex<&T::multiplier>,
     "shorting_enabled", &T::shorting_enabled,
-    "equity", glz::quoted_num<&T::equity>,
-    "last_equity", glz::quoted_num<&T::last_equity>,
-    "long_market_value", glz::quoted_num<&T::long_market_value>,
-    "short_market_value", glz::quoted_num<&T::short_market_value>,
-    "initial_margin", glz::quoted_num<&T::initial_margin>,
-    "maintenance_margin", glz::quoted_num<&T::maintenance_margin>,
-    "last_maintenance_margin", glz::quoted_num<&T::last_maintenance_margin>,
-    "sma", glz::quoted_num<&T::sma>,
+    "equity", vp::flex<&T::equity>,
+    "last_equity", vp::flex<&T::last_equity>,
+    "long_market_value", vp::flex<&T::long_market_value>,
+    "short_market_value", vp::flex<&T::short_market_value>,
+    "initial_margin", vp::flex<&T::initial_margin>,
+    "maintenance_margin", vp::flex<&T::maintenance_margin>,
+    "last_maintenance_margin", vp::flex<&T::last_maintenance_margin>,
+    "sma", vp::flex<&T::sma>,
     "daytrade_count", &T::daytrade_count,
     "created_at", &T::created_at,
     "crypto_status", &T::crypto_status,
-    "pending_transfer_out", glz::quoted_num<&T::pending_transfer_out>,
-    "pending_transfer_in", glz::quoted_num<&T::pending_transfer_in>,
-    "options_buying_power", glz::quoted_num<&T::options_buying_power>,
+    "pending_transfer_out", vp::flex<&T::pending_transfer_out>,
+    "pending_transfer_in", vp::flex<&T::pending_transfer_in>,
+    "options_buying_power", vp::flex<&T::options_buying_power>,
     "options_approved_level", &T::options_approved_level,
-    "options_trading_level", &T::options_trading_level
+    "options_trading_level", &T::options_trading_level,
+    "crypto_tier", &T::crypto_tier,
+    "effective_buying_power", vp::flex<&T::effective_buying_power>,
+    "position_market_value", vp::flex<&T::position_market_value>,
+    "balance_asof", &T::balance_asof,
+    "intraday_adjustments", vp::flex<&T::intraday_adjustments>,
+    "pending_reg_taf_fees", vp::flex<&T::pending_reg_taf_fees>
   );
 };
 

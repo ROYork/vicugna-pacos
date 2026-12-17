@@ -53,6 +53,19 @@ target_sources(vp_api INTERFACE
     include/vp/alpaca_market_data.h
     include/vp/json_opts.h
     include/vp/Sort.h
+    include/vp/TradingRequests.h
+    include/vp/OrderRequests.h
+    include/vp/OrderResponses.h
+    include/vp/TradeUpdate.h
+    include/vp/AccountConfiguration.h
+    include/vp/PortfolioHistory.h
+    include/vp/Asset.h
+    include/vp/flex_num.h
+    include/vp/url.h
+    include/vp/enum_json.h
+    include/vp/OrderGroupRole.h
+    include/vp/CalendarDateType.h
+    include/vp/AssetBorrowStatus.h
     include/vp/alpaca_common_enums.h
     include/vp/alpaca_constants.h
 )

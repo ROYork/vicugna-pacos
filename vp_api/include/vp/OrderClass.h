@@ -1,5 +1,6 @@
 #pragma once
 #include <glaze/glaze.hpp>
+#include "vp/enum_json.h"
 
 
 namespace vp {
@@ -15,11 +16,12 @@ namespace vp {
  */
 enum class OrderClass
 {
-  simple,  ///< "simple"
-  mleg,    ///< "mleg"
+  simple, ///< "simple"
+  mleg, ///< "mleg"
   bracket, ///< "bracket"
-  oco,     ///< "oco"
-  oto      ///< "oto"
+  oco, ///< "oco"
+  oto, ///< "oto"
+  empty  ///< ""
 };
 
 } // namespace vp
@@ -40,19 +42,14 @@ bool is_OrderClass(std::string_view str);
 // glz::meta information - Outside the alpca namespace
 // *****************************************************************************
 
-/// glz::meta information for OrderClass
-template <>
-struct glz::meta<vp::OrderClass>
-{
-  using enum vp::OrderClass;
-  static constexpr auto value = glz::enumerate(
-    simple,
-    mleg,
-    bracket,
-    oco,
-    oto
-    );
-};
+/// JSON codec for OrderClass (table driven: it has an empty-string wire value)
+VP_ENUM_JSON_TABLE(vp::OrderClass,
+  {"simple", vp::OrderClass::simple},
+  {"mleg", vp::OrderClass::mleg},
+  {"bracket", vp::OrderClass::bracket},
+  {"oco", vp::OrderClass::oco},
+  {"oto", vp::OrderClass::oto},
+  {"", vp::OrderClass::empty})
 
 
 // *****************************************************************************

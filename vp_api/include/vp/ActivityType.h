@@ -12,44 +12,56 @@ namespace vp {
  */
 enum class ActivityType
 {
-
-    FILL,   ///< "FILL"
-    ACATC,  ///< "ACATC"
-    ACATS,  ///< "ACATS"
-    CFEE,   ///< "CFEE"
-    CIL,    ///< "CIL"
-    CSD,    ///< "CSD"
-    CSW,    ///< "CSW"
-    DIV,    ///< "DIV"
-    DIVCGL, ///< "DIVCGL"
-    DIVCGS, ///< "DIVCGS"
-    DIVNRA, ///< "DIVNRA"
-    DIVROC, ///< "DIVROC"
-    DIVTXEX,///< "DIVTXEX"
-    DIVWH,  ///< "DIVWH"
-    EXTRD,  ///< "EXTRD"
-    FEE,    ///< "FEE"
-    FXTRD,  ///< "FXTRD"
-    INT,    ///< "INT"
-    INTPNL, ///< "INTPNL"
-    JNLC,   ///< "JNLC"
-    JNLS,   ///< "JNLS"
-    MA,     ///< "MA"
-    MEM,    ///< "MEM"
-    NC,     ///< "NC"
-    OCT,    ///< "OCT"
-    OPASN,  ///< "OPASN"
-    OPCSH,  ///< "OPCSH"
-    OPEXC,  ///< "OPEXC"
-    OPEXP,  ///< "OPEXP"
-    OPTRD,  ///< "OPTRD"
-    PTC,    ///< "PTC"
-    REORG,  ///< "REORG"
-    SPIN,   ///< "SPIN"
-    SPLIT,  ///< "SPLIT"
-    SWP,    ///< "SWP"
-    VOF,    ///< "VOF"
-    WH      ///< "WH"
+  FILL, ///< "FILL"
+  ACATC, ///< "ACATC"
+  ACATS, ///< "ACATS"
+  CFEE, ///< "CFEE"
+  CIL, ///< "CIL"
+  CSD, ///< "CSD"
+  CSW, ///< "CSW"
+  DIV, ///< "DIV"
+  DIVCGL, ///< "DIVCGL"
+  DIVCGS, ///< "DIVCGS"
+  DIVNRA, ///< "DIVNRA"
+  DIVROC, ///< "DIVROC"
+  DIVTXEX, ///< "DIVTXEX"
+  DIVWH, ///< "DIVWH"
+  EXTRD, ///< "EXTRD"
+  FEE, ///< "FEE"
+  FXTRD, ///< "FXTRD"
+  INT, ///< "INT"
+  INTPNL, ///< "INTPNL"
+  JNLC, ///< "JNLC"
+  JNLS, ///< "JNLS"
+  MA, ///< "MA"
+  MEM, ///< "MEM"
+  NC, ///< "NC"
+  OCT, ///< "OCT"
+  OPASN, ///< "OPASN"
+  OPCSH, ///< "OPCSH"
+  OPEXC, ///< "OPEXC"
+  OPEXP, ///< "OPEXP"
+  OPTRD, ///< "OPTRD"
+  PTC, ///< "PTC"
+  REORG, ///< "REORG"
+  SPIN, ///< "SPIN"
+  SPLIT, ///< "SPLIT"
+  SWP, ///< "SWP"
+  VOF, ///< "VOF"
+  WH, ///< "WH"
+  CGD, ///< "CGD"
+  DIVFEE, ///< "DIVFEE"
+  DIVFT, ///< "DIVFT"
+  DIVTW, ///< "DIVTW"
+  FOPT, ///< "FOPT"
+  INTNRA, ///< "INTNRA"
+  INTTW, ///< "INTTW"
+  JNL, ///< "JNL"
+  MISC, ///< "MISC"
+  OPCA, ///< "OPCA"
+  PTR, ///< "PTR"
+  REO, ///< "REO"
+  TRANS  ///< "TRANS"
 };
 
 /**
@@ -91,43 +103,56 @@ struct glz::meta<vp::ActivityType>
 {
   using enum vp::ActivityType;
   static constexpr auto value = glz::enumerate(
-    FILL,
-    ACATC,
-    ACATS,
-    CFEE,
-    CIL,
-    CSD,
-    CSW,
-    DIV,
-    DIVCGL,
-    DIVCGS,
-    DIVNRA,
-    DIVROC,
-    DIVTXEX,
-    DIVWH,
-    EXTRD,
-    FEE,
-    FXTRD,
-    INT,
-    INTPNL,
-    JNLC,
-    JNLS,
-    MA,
-    MEM,
-    NC,
-    OCT,
-    OPASN,
-    OPCSH,
-    OPEXC,
-    OPEXP,
-    OPTRD,
-    PTC,
-    REORG,
-    SPIN,
-    SPLIT,
-    SWP,
-    VOF,
-    WH
+    "FILL", FILL,
+    "ACATC", ACATC,
+    "ACATS", ACATS,
+    "CFEE", CFEE,
+    "CIL", CIL,
+    "CSD", CSD,
+    "CSW", CSW,
+    "DIV", DIV,
+    "DIVCGL", DIVCGL,
+    "DIVCGS", DIVCGS,
+    "DIVNRA", DIVNRA,
+    "DIVROC", DIVROC,
+    "DIVTXEX", DIVTXEX,
+    "DIVWH", DIVWH,
+    "EXTRD", EXTRD,
+    "FEE", FEE,
+    "FXTRD", FXTRD,
+    "INT", INT,
+    "INTPNL", INTPNL,
+    "JNLC", JNLC,
+    "JNLS", JNLS,
+    "MA", MA,
+    "MEM", MEM,
+    "NC", NC,
+    "OCT", OCT,
+    "OPASN", OPASN,
+    "OPCSH", OPCSH,
+    "OPEXC", OPEXC,
+    "OPEXP", OPEXP,
+    "OPTRD", OPTRD,
+    "PTC", PTC,
+    "REORG", REORG,
+    "SPIN", SPIN,
+    "SPLIT", SPLIT,
+    "SWP", SWP,
+    "VOF", VOF,
+    "WH", WH,
+    "CGD", CGD,
+    "DIVFEE", DIVFEE,
+    "DIVFT", DIVFT,
+    "DIVTW", DIVTW,
+    "FOPT", FOPT,
+    "INTNRA", INTNRA,
+    "INTTW", INTTW,
+    "JNL", JNL,
+    "MISC", MISC,
+    "OPCA", OPCA,
+    "PTR", PTR,
+    "REO", REO,
+    "TRANS", TRANS
     );
 };
 

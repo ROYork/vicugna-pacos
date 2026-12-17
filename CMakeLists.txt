@@ -68,7 +68,7 @@ target_compile_options(ixwebsocket PRIVATE -w)
 FetchContent_Declare(
   alpaca_py
   GIT_REPOSITORY https://github.com/alpacahq/alpaca-py.git
-  GIT_TAG        v0.43.2
+  GIT_TAG        v0.45.0
   SOURCE_SUBDIR  _does_not_exist_
 )
 FetchContent_MakeAvailable(alpaca_py)

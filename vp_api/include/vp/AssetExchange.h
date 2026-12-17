@@ -1,5 +1,6 @@
 #pragma once
 #include <glaze/glaze.hpp>
+#include "vp/enum_json.h"
 
 
 namespace vp {
@@ -9,19 +10,21 @@ namespace vp {
  */
 enum class AssetExchange
 {
-  AMEX,   ///< "AMEX"
-  ARCA,   ///< "ARCA"
-  BATS,   ///< "BATS"
-  NYSE,   ///< "NYSE"
+  AMEX, ///< "AMEX"
+  ARCA, ///< "ARCA"
+  BATS, ///< "BATS"
+  NYSE, ///< "NYSE"
   NASDAQ, ///< "NASDAQ"
   NYSEARCA, ///< "NYSEARCA"
-  FTXU,   ///< "FTXU"
-  CBSE,   ///< "CBSE"
-  GNSS,   ///< "GNSS"
-  ERSX,   ///< "ERSX"
-  OTC,    ///< "OTC"
+  FTXU, ///< "FTXU"
+  CBSE, ///< "CBSE"
+  GNSS, ///< "GNSS"
+  ERSX, ///< "ERSX"
+  OTC, ///< "OTC"
   CRYPTO, ///< "CRYPTO"
-  EMPTY   ///< ""
+  EMPTY, ///< ""
+  ASCX, ///< "ASCX"
+  TXSE  ///< "TXSE"
 };
 
 } // namespace vp
@@ -42,27 +45,23 @@ bool is_AssetExchange(std::string_view str);
 // glz::meta information - Outside the alpca namespace
 // *****************************************************************************
 
-/// glz::meta information for AssetExchange
-template <>
-struct glz::meta<vp::AssetExchange>
-{
-  using enum vp::AssetExchange;
-  static constexpr auto value = glz::enumerate(
-    AMEX,
-    ARCA,
-    BATS,
-    NYSE,
-    NASDAQ,
-    NYSEARCA,
-    FTXU,
-    CBSE,
-    GNSS,
-    ERSX,
-    OTC,
-    CRYPTO,
-    EMPTY
-    );
-};
+/// JSON codec for AssetExchange (table driven: it has an empty-string wire value)
+VP_ENUM_JSON_TABLE(vp::AssetExchange,
+  {"AMEX", vp::AssetExchange::AMEX},
+  {"ARCA", vp::AssetExchange::ARCA},
+  {"BATS", vp::AssetExchange::BATS},
+  {"NYSE", vp::AssetExchange::NYSE},
+  {"NASDAQ", vp::AssetExchange::NASDAQ},
+  {"NYSEARCA", vp::AssetExchange::NYSEARCA},
+  {"FTXU", vp::AssetExchange::FTXU},
+  {"CBSE", vp::AssetExchange::CBSE},
+  {"GNSS", vp::AssetExchange::GNSS},
+  {"ERSX", vp::AssetExchange::ERSX},
+  {"OTC", vp::AssetExchange::OTC},
+  {"CRYPTO", vp::AssetExchange::CRYPTO},
+  {"", vp::AssetExchange::EMPTY},
+  {"ASCX", vp::AssetExchange::ASCX},
+  {"TXSE", vp::AssetExchange::TXSE})
 
 
 // *****************************************************************************

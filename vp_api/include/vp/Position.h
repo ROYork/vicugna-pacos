@@ -1,5 +1,6 @@
 #pragma once
 #include <glaze/glaze.hpp>
+#include "vp/flex_num.h"
 #include <string>
 #include <optional>
 #include <compare>
@@ -49,18 +50,18 @@ struct glz::meta<vp::Position>
     "symbol", &T::symbol,
     "exchange", &T::exchange,
     "asset_class", &T::asset_class,
-    "avg_entry_price", glz::quoted_num<&T::avg_entry_price>,
+    "avg_entry_price", vp::flex<&T::avg_entry_price>,
     "qty", &T::qty,
     "side", &T::side,
-    "market_value", glz::quoted_num<&T::market_value>,
-    "cost_basis", glz::quoted_num<&T::cost_basis>,
-    "unrealized_pl", glz::quoted_num<&T::unrealized_pl>,
-    "unrealized_plpc", glz::quoted_num<&T::unrealized_plpc>,
-    "unrealized_intraday_pl", glz::quoted_num<&T::unrealized_intraday_pl>,
-    "unrealized_intraday_plpc", glz::quoted_num<&T::unrealized_intraday_plpc>,
-    "current_price", glz::quoted_num<&T::current_price>,
-    "lastday_price", glz::quoted_num<&T::lastday_price>,
-    "change_today", glz::quoted_num<&T::change_today>,
+    "market_value", vp::flex<&T::market_value>,
+    "cost_basis", vp::flex<&T::cost_basis>,
+    "unrealized_pl", vp::flex<&T::unrealized_pl>,
+    "unrealized_plpc", vp::flex<&T::unrealized_plpc>,
+    "unrealized_intraday_pl", vp::flex<&T::unrealized_intraday_pl>,
+    "unrealized_intraday_plpc", vp::flex<&T::unrealized_intraday_plpc>,
+    "current_price", vp::flex<&T::current_price>,
+    "lastday_price", vp::flex<&T::lastday_price>,
+    "change_today", vp::flex<&T::change_today>,
     "qty_available", &T::qty_available,
     "asset_marginable", &T::asset_marginable
   );

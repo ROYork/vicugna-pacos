@@ -1,5 +1,6 @@
 #pragma once
 #include <glaze/glaze.hpp>
+#include "vp/flex_num.h"
 #include <string>
 #include <optional>
 #include <vector>
@@ -55,6 +56,11 @@ struct Order
   std::optional<PositionIntent> position_intent;    ///< Position intent (options)
   std::optional<double> ratio_qty;                  ///< Ratio quantity (multi-leg orders)
   std::optional<std::vector<Order>> legs;           ///< Legs of multi-leg orders (bracket, oco, oto)
+  std::optional<std::string> group_id;              ///< Shared by every order of a bracket/oco/oto group
+  std::optional<std::string> group_role;            ///< Role in the group: entry, take_profit, stop_loss, ...
+  std::optional<std::string> source;                ///< How the order was placed (e.g. "access_key")
+  std::optional<std::string> origin;                ///< Who originated the order (e.g. "client")
+  std::optional<std::string> cancel_requested_at;   ///< When a cancel was requested (until it is processed)
 
   bool operator==(const Order& other) const = default;
 };
@@ -82,23 +88,28 @@ struct glz::meta<vp::Order>
     "asset_id", &T::asset_id,
     "symbol", &T::symbol,
     "qty", &T::qty,
-    "notional", glz::quoted_num<&T::notional>,
+    "notional", vp::flex<&T::notional>,
     "filled_qty", &T::filled_qty,
-    "filled_avg_price", glz::quoted_num<&T::filled_avg_price>,
+    "filled_avg_price", vp::flex<&T::filled_avg_price>,
     "order_class", &T::order_class,
     "type", &T::order_type,
     "side", &T::side,
     "time_in_force", &T::time_in_force,
-    "limit_price", glz::quoted_num<&T::limit_price>,
-    "stop_price", glz::quoted_num<&T::stop_price>,
+    "limit_price", vp::flex<&T::limit_price>,
+    "stop_price", vp::flex<&T::stop_price>,
     "status", &T::status,
     "extended_hours", &T::extended_hours,
     "expires_at", &T::expires_at,
-    "trail_percent", glz::quoted_num<&T::trail_percent>,
-    "trail_price", glz::quoted_num<&T::trail_price>,
-    "hwm", glz::quoted_num<&T::hwm>,
+    "trail_percent", vp::flex<&T::trail_percent>,
+    "trail_price", vp::flex<&T::trail_price>,
+    "hwm", vp::flex<&T::hwm>,
     "position_intent", &T::position_intent,
-    "ratio_qty", glz::quoted_num<&T::ratio_qty>,
-    "legs", &T::legs
+    "ratio_qty", vp::flex<&T::ratio_qty>,
+    "legs", &T::legs,
+    "group_id", &T::group_id,
+    "group_role", &T::group_role,
+    "source", &T::source,
+    "origin", &T::origin,
+    "cancel_requested_at", &T::cancel_requested_at
   );
 };

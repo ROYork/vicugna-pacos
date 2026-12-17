@@ -11,9 +11,9 @@ is located at `build/_deps/alpaca_py-src` for reference.
 
 | Python Object | Python Ref                 | C++ Imp         | Status         |
 | ------------- | -------------------------- | --------------- | -------------- |
-| TradingClient | alpaca/trading/client.py   | TradingClient.h | WIP            |
-| TradingStream | alpaca/trading/stream.py   |                 |                |
-|               |                            |                 |                |
+| TradingClient | alpaca/trading/client.py   | TradingClient.h | account, configurations, portfolio history, assets, calendar, clock, orders (all order classes, replace, cancel), positions (close / close all) |
+| TradingStream | alpaca/trading/stream.py   | TradingClient.h (`start_trade_updates`) | typed trade updates, auto-reconnect, heartbeat |
+| Watchlists, option contracts / exercise | alpaca/trading/client.py | | not yet implemented |
 
 ### Data
 

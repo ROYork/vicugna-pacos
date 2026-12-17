@@ -15,7 +15,14 @@ enum class AssetClass
 {
   us_equity,
   us_option,
-  crypto
+  crypto,
+  corporate, ///< "corporate"
+  crypto_perp, ///< "crypto_perp"
+  global_equity, ///< "global_equity"
+  ipo, ///< "ipo"
+  treasury, ///< "treasury"
+  us_equity_chain, ///< "us_equity_chain"
+  us_index  ///< "us_index"
 };
 
 } // namespace vp
@@ -42,9 +49,16 @@ struct glz::meta<vp::AssetClass>
 {
   using enum vp::AssetClass;
   static constexpr auto value = glz::enumerate(
-    us_equity,
-    us_option,
-    crypto
+    "us_equity", us_equity,
+    "us_option", us_option,
+    "crypto", crypto,
+    "corporate", corporate,
+    "crypto_perp", crypto_perp,
+    "global_equity", global_equity,
+    "ipo", ipo,
+    "treasury", treasury,
+    "us_equity_chain", us_equity_chain,
+    "us_index", us_index
     );
 };
 

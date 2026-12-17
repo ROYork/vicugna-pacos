@@ -9,6 +9,8 @@ add_executable(ut_vp_api
     ut_AccountStatus.cpp
     ut_Account.cpp
     ut_AlpacaResponses.cpp
+    ut_EnumSync.cpp
+    ut_TradingModels.cpp
     ut_ContractType.cpp
     ut_CorporateActionType.cpp
     ut_CorporateActionSubType.cpp

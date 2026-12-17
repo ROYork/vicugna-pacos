@@ -9,11 +9,27 @@ namespace vp {
  */
 enum class TradeEvent
 {
-  fill,         ///< "fill"
-  canceled,     ///< "canceled"
-  pending_new,  ///< "pending_new"
-  new_,         ///< "new"
-  partial_fill  ///< "partial_fill"
+  fill, ///< "fill"
+  canceled, ///< "canceled"
+  pending_new, ///< "pending_new"
+  new_, ///< "new"
+  partial_fill, ///< "partial_fill"
+  accepted, ///< "accepted"
+  expired, ///< "expired"
+  pending_cancel, ///< "pending_cancel"
+  pending_replace, ///< "pending_replace"
+  rejected, ///< "rejected"
+  replaced, ///< "replaced"
+  restated, ///< "restated"
+  done_for_day, ///< "done_for_day"
+  stopped, ///< "stopped"
+  calculated, ///< "calculated"
+  suspended, ///< "suspended"
+  order_replace_rejected, ///< "order_replace_rejected"
+  order_cancel_rejected, ///< "order_cancel_rejected"
+  trade_bust, ///< "trade_bust"
+  trade_correct, ///< "trade_correct"
+  held  ///< "held" (bracket/oco/oto legs waiting for the entry order)
 };
 
 } // namespace vp
@@ -44,7 +60,23 @@ struct glz::meta<vp::TradeEvent>
     "canceled", canceled,
     "pending_new", pending_new,
     "new", new_,
-    "partial_fill", partial_fill
+    "partial_fill", partial_fill,
+    "accepted", accepted,
+    "expired", expired,
+    "pending_cancel", pending_cancel,
+    "pending_replace", pending_replace,
+    "rejected", rejected,
+    "replaced", replaced,
+    "restated", restated,
+    "done_for_day", done_for_day,
+    "stopped", stopped,
+    "calculated", calculated,
+    "suspended", suspended,
+    "order_replace_rejected", order_replace_rejected,
+    "order_cancel_rejected", order_cancel_rejected,
+    "trade_bust", trade_bust,
+    "trade_correct", trade_correct,
+    "held", held
     );
 };
 

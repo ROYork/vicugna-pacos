@@ -9,8 +9,15 @@ namespace vp {
  */
 enum class OrderSide
 {
-  buy,  ///< "buy"
-  sell  ///< "sell"
+  buy, ///< "buy"
+  sell, ///< "sell"
+  buy_minus, ///< "buy_minus"
+  cross, ///< "cross"
+  cross_short, ///< "cross_short"
+  sell_plus, ///< "sell_plus"
+  sell_short, ///< "sell_short"
+  sell_short_exempt, ///< "sell_short_exempt"
+  undisclosed  ///< "undisclosed"
 };
 
 } // namespace vp
@@ -37,8 +44,15 @@ struct glz::meta<vp::OrderSide>
 {
   using enum vp::OrderSide;
   static constexpr auto value = glz::enumerate(
-    buy,
-    sell
+    "buy", buy,
+    "sell", sell,
+    "buy_minus", buy_minus,
+    "cross", cross,
+    "cross_short", cross_short,
+    "sell_plus", sell_plus,
+    "sell_short", sell_short,
+    "sell_short_exempt", sell_short_exempt,
+    "undisclosed", undisclosed
     );
 };
 

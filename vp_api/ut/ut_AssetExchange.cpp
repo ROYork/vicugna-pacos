@@ -14,7 +14,7 @@ TEST(AssetExchangeTest, ToString) {
     ASSERT_EQ("ERSX", to_str(vp::AssetExchange::ERSX));
     ASSERT_EQ("OTC", to_str(vp::AssetExchange::OTC));
     ASSERT_EQ("CRYPTO", to_str(vp::AssetExchange::CRYPTO));
-    ASSERT_EQ("EMPTY", to_str(vp::AssetExchange::EMPTY));
+    ASSERT_EQ("", to_str(vp::AssetExchange::EMPTY));  // Alpaca sends ""
 }
 
 TEST(AssetExchangeTest, FromString) {
@@ -30,7 +30,7 @@ TEST(AssetExchangeTest, FromString) {
     ASSERT_EQ(vp::AssetExchange::ERSX,     AssetExchange_from_str("ERSX"));
     ASSERT_EQ(vp::AssetExchange::OTC,      AssetExchange_from_str("OTC"));
     ASSERT_EQ(vp::AssetExchange::CRYPTO,   AssetExchange_from_str("CRYPTO"));
-    ASSERT_EQ(vp::AssetExchange::EMPTY,    AssetExchange_from_str("EMPTY"));
+    ASSERT_EQ(vp::AssetExchange::EMPTY,    AssetExchange_from_str(""));
 }
 
 TEST(AssetExchangeTest, FromStringInvalid) {
@@ -50,6 +50,6 @@ TEST(AssetExchangeTest, IsAssetExchange) {
     ASSERT_TRUE(is_AssetExchange("ERSX"));
     ASSERT_TRUE(is_AssetExchange("OTC"));
     ASSERT_TRUE(is_AssetExchange("CRYPTO"));
-    ASSERT_TRUE(is_AssetExchange("EMPTY"));
+    ASSERT_TRUE(is_AssetExchange(""));
     ASSERT_FALSE(is_AssetExchange("invalid_exchange"));
 }
